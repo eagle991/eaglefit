@@ -25,3 +25,4 @@
 
 /* Explicit hide rule for optional modules; journal remains available. */
 .nav[hidden],#progress-chart-panel[hidden],#calendar[hidden]{display:none!important}
+[data-go=calendar][hidden]{display:none!important}
