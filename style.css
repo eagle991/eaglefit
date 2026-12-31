@@ -26,3 +26,4 @@
 /* Explicit hide rule for optional modules; journal remains available. */
 .nav[hidden],#progress-chart-panel[hidden],#calendar[hidden]{display:none!important}
 [data-go=calendar][hidden]{display:none!important}
+.backup-panel{margin-bottom:1rem}.backup-panel label{display:block;margin:1rem 0}.backup-panel select{display:block;width:min(100%,360px);margin-top:.4rem}#backup-summary{list-style:none;padding-left:0;margin:1rem 0}#backup-summary li{padding:.35rem 0;border-bottom:1px solid #48524c}#backup-status{min-height:1.5rem;color:#c8fa74;overflow-wrap:anywhere}footer{flex-wrap:wrap}
