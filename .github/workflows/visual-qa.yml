@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           sha256sum -c qa-source.sha256
-          test "$(sha256sum qa-source.sha256 | cut -d' ' -f1)" = "f9a36dae6b8f90ac14f3c230bb9f2ec5d16f6b97e4b301b24979b0eb77e8bac1"
+          test "$(sha256sum qa-source.sha256 | cut -d' ' -f1)" = "cf889206d74a03d4bbc6603f255479db389fb8c5c7550502997445a9cca56667"
           mkdir -p "$RUNNER_TEMP/eagle-base"
           git archive 920b595832139a5f497e3d615885fddf0d390fe6 | tar -xf - -C "$RUNNER_TEMP/eagle-base"
       - name: Use standard runner browser and Playwright library
