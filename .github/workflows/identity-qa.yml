@@ -1,0 +1,48 @@
+name: EagleFit and EagleKids unique PWA identity QA only (no deployment)
+on:
+  push:
+    branches:
+      - qa/eaglefit-7.6.1-identity
+permissions:
+  contents: read
+jobs:
+  shared-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          path: fit
+      - uses: actions/checkout@v4
+        with:
+          repository: eagle991/eaglekids
+          ref: 8e233f11b58866d464c59be3db2dcc8e9b3fb66c
+          fetch-depth: 0
+          persist-credentials: false
+          path: kids
+      - name: Confirm exact Fit and Kids candidates and baselines
+        shell: bash
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/identity"/{old-fit,old-kids,eaglefit,eaglekids}
+          git -C fit archive 625d18a14d7faa0533ab51364a88733017b7f8dd | tar -xf - -C "$RUNNER_TEMP/identity/old-fit"
+          git -C fit archive 11374920a76ad9e583af8b0f1b961987ed3a9d66 | tar -xf - -C "$RUNNER_TEMP/identity/eaglefit"
+          git -C kids archive 6d550b2e6768c2a7b7f601ef0525d9ad0fe0219e | tar -xf - -C "$RUNNER_TEMP/identity/old-kids"
+          git -C kids archive 8e233f11b58866d464c59be3db2dcc8e9b3fb66c | tar -xf - -C "$RUNNER_TEMP/identity/eaglekids"
+          for d in old-fit old-kids eaglefit eaglekids; do (cd "$RUNNER_TEMP/identity/$d" && sha256sum -c RELEASE-MANIFEST.sha256); done
+          test "$(sha256sum "$RUNNER_TEMP/identity/eaglefit/RELEASE-MANIFEST.sha256" | cut -d' ' -f1)" = '62283d189a867084776a3bd27f70ff7fb82982276aabbb86fcb094effeb90213'
+          test "$(sha256sum "$RUNNER_TEMP/identity/eaglekids/RELEASE-MANIFEST.sha256" | cut -d' ' -f1)" = '45cfb62ec2efad433b49b82f0aada07d3e40cb58a5c88911d72fa843d906f606'
+      - name: Use standard runner browser and Playwright library
+        shell: bash
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          echo "QA_CHROME=$CHROME" >> "$GITHUB_ENV"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/eagle-qa-deps" --no-package-lock --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/eagle-qa-deps/node_modules" >> "$GITHUB_ENV"
+      - name: Chromium computed identities and shared-profile synthetic migration checks
+        shell: bash
+        run: node fit/qa/identity.cjs "$RUNNER_TEMP/identity"
