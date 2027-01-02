@@ -115,3 +115,15 @@ footer{padding-top:18px;color:#b7c1b4}
 @media(max-width:560px){:root{--pad:12px;--round:12px}main{padding-top:12px}.brand{font-size:27px}.brand-mark{width:35px;height:35px}header>#install{font-size:12px;padding:8px 10px}.hero{border-radius:14px}.hero-copy{padding:20px 17px 19px}.hero h1{font-size:clamp(41px,9.7vw,55px);margin:14px 0 15px;line-height:1.01}.hero p{font-size:14px;margin-bottom:15px;line-height:1.5}.hero .hero-actions button{min-height:45px;font-size:12px;padding:10px 12px}.hero-note{font-size:11px;padding-top:9px}.hero-visual{aspect-ratio:16/10}.hero-edition{bottom:20px;left:9px;padding:7px 9px}.hero-edition strong{font-size:16px}.hero-edition span{font-size:9px}.hero-image-note{right:7px;bottom:7px;font-size:9px;max-width:65%}.home-section-label{margin:21px 0 9px}.home-section-label>span{font-size:10px}.stats{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:25px}.stats article{padding:12px;gap:5px}.stats article::before{top:12px;right:10px;width:7px;height:7px}.stats article:last-child{grid-column:1/-1}.stats strong{font-size:35px}.stats article>span{font-size:10px;overflow-wrap:anywhere;letter-spacing:0}.stats small{font-size:11px}.heading,.home-heading{margin:25px 0 13px}.heading h1,.heading h2{font-size:30px}.heading p:not(.eyebrow){font-size:14px}.workout-grid{grid-template-columns:1fr;gap:10px}#home-workouts .workout-card{grid-template-columns:minmax(88px,.76fr) minmax(0,1.4fr)}#home-workouts .workout-art{min-height:180px}#home-workouts .workout-body{padding:12px}.workout-body p{font-size:13px}.workout-body h3{font-size:20px}.workout-body .secondary{min-height:44px}.editorial-tools article{padding:17px}.selector-grid select,.selector-grid input,.progress-field-grid input,.progress-field-grid select,.progress-field-grid textarea{font-size:14px;min-height:44px}.progress-privacy p{font-size:13px}}
 @media(max-width:350px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .nav{font-size:11px;min-height:48px}.hero-copy{padding:17px 14px}.hero h1{font-size:40px}#home-workouts .workout-card{grid-template-columns:1fr}#home-workouts .workout-art{min-height:0;aspect-ratio:16/8}.stats strong{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* Real 320px CI: constrain weekly plan and its long actions rather than clipping the page. */
+@media (max-width: 790px) {
+  #plan .plan-layout {grid-template-columns: minmax(0,1fr);}
+  #plan .plan-layout > .panel,#plan .week-plan,#plan .day-row {min-width:0;max-width:100%;}
+  #plan .panel > .quiet,#plan .template-actions .quiet,#plan .day-open-workout {white-space:normal;overflow-wrap:anywhere;max-width:100%;}
+  #plan .day-row select {min-width:0;max-width:100%;}
+}
+@media (max-width: 350px) {
+  #plan .day-row,#plan .day-row:not(:has(.day-open-workout)) {grid-template-columns:minmax(0,1fr);}
+  #plan .day-open-workout {grid-column:1;}
+}
